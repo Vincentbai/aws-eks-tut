@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: aws-cli
+  namespace: default
+spec:
+  serviceAccountName: aws-cli-sa
+  containers:
+  - name: aws-cli
+    image: amazon/aws-cli
+    command: ["sleep", "infinity"] # amazon/aws-cli不是一个长期运行的镜像，默认执行完命令就要退出的，需要这个命令来保证这个pod一直是存活的
